@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lalendra Jerome Dias · Health informatics software engineer</title>
 <meta name="description" content="Senior software engineer in Sri Lanka building hospital information systems, laboratory workflows and HL7 and FHIR integrations.">
-<meta name="theme-color" content="#141415">
+<meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Lalendra Jerome Dias · Health informatics software engineer">
 <meta property="og:description" content="Hospital systems, laboratory workflows and the HL7 and FHIR messages between them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lalendra96.github.io/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.querySelector('meta[name="color-scheme"]').content=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -28,9 +30,9 @@
     </nav>
     <div class="head-actions">
       <a class="btn btn-secondary btn-sm" href="https://github.com/Lalendra96" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <button id="theme" class="icon-btn" type="button" aria-label="Switch colour theme">
-        <svg class="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <button id="theme" class="icon-btn" type="button">
+        <span class="to-light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="sr-only">Switch to light theme</span></span>
+        <span class="to-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="sr-only">Switch to dark theme</span></span>
       </button>
     </div>
   </div>
@@ -41,7 +43,7 @@
     <div class="wrap">
       <div class="hero-top">
         <div>
-          <div class="eyebrow"><b>Senior software engineer</b><span>· Health informatics · Sri Lanka</span></div>
+          <div class="eyebrow"><b>Senior software engineer</b><span>Health informatics · Sri Lanka</span></div>
           <h1>Hospital systems and the messages between them</h1>
         </div>
         <div>
@@ -53,28 +55,28 @@
         </div>
       </div>
 
-      <div class="viewer" role="img" aria-label="An HL7 v2 laboratory result message shown next to the same result converted to a FHIR Observation">
+      <div class="viewer" role="figure" aria-label="A synthetic HL7 v2 laboratory result message shown next to the same result converted to a FHIR Observation">
         <div class="viewer-bar">
           <span class="dots"><i></i><i></i><i></i></span>
-          <span class="route">LIS<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>HIMS</span>
-          <span class="state"><i></i>ORU^R01 accepted · 08:47:12</span>
+          <span class="route">LIS<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>HIMS</span>
+          <span class="state"><i></i>ORU^R01 accepted<span class="time"> · 08:47:12</span></span>
         </div>
         <div class="panes">
           <div class="pane">
             <div class="pane-label"><span>HL7 v2.5 · inbound</span><span>4 segments</span></div>
-<pre class="code"><span class="ln"><span class="sg">MSH</span><span class="p">|^~\&amp;|</span>LIS<span class="p">|</span>LAB<span class="p">|</span>HIMS<span class="p">|</span>WARDS<span class="p">|</span>20261129084712<span class="p">||</span>ORU^R01<span class="p">|</span>MSG04821<span class="p">|</span>P<span class="p">|</span>2.5</span><span class="ln"><span class="sg">PID</span><span class="p">|||</span>TEST-000123^^^HIMS<span class="p">||</span>PATIENT^TEST<span class="p">||</span>19800101<span class="p">|</span>F</span><span class="ln"><span class="sg">OBR</span><span class="p">|</span>1<span class="p">||</span>2611-04821<span class="p">|</span>58410-2^CBC panel^LN</span><span class="ln hl"><span class="sg">OBX</span><span class="p">|</span>1<span class="p">|</span>NM<span class="p">|</span>6690-2^WBC^LN<span class="p">||</span>11.8<span class="p">|</span>10*9/L<span class="p">|</span>4.0-11.0<span class="p">|</span>H<span class="p">|||</span>F</span><span class="ln opt"><span class="sg">OBX</span><span class="p">|</span>2<span class="p">|</span>NM<span class="p">|</span>718-7^Hgb^LN<span class="p">||</span>13.6<span class="p">|</span>g/dL<span class="p">|</span>12.0-15.5<span class="p">|</span>N<span class="p">|||</span>F</span></pre>
+<pre class="code" tabindex="0" aria-label="HL7 v2.5 message"><span class="ln"><span class="sg">MSH</span><span class="p">|^~\&amp;|</span>LIS<span class="p">|</span>LAB<span class="p">|</span>HIMS<span class="p">|</span>WARDS<span class="p">|</span>20261129084712<span class="p">||</span>ORU^R01<span class="p">|</span>MSG04821<span class="p">|</span>P<span class="p">|</span>2.5</span><span class="ln"><span class="sg">PID</span><span class="p">|||</span>TEST-000123^^^HIMS<span class="p">||</span>PATIENT^TEST<span class="p">||</span>19800101<span class="p">|</span>F</span><span class="ln"><span class="sg">OBR</span><span class="p">|</span>1<span class="p">||</span>2611-04821<span class="p">|</span>58410-2^CBC panel^LN</span><span class="ln hl"><span class="sg">OBX</span><span class="p">|</span>1<span class="p">|</span>NM<span class="p">|</span>6690-2^WBC^LN<span class="p">||</span>11.8<span class="p">|</span>10*9/L<span class="p">|</span>4.0-11.0<span class="p">|</span>H<span class="p">|||</span>F</span><span class="ln opt"><span class="sg">OBX</span><span class="p">|</span>2<span class="p">|</span>NM<span class="p">|</span>718-7^Hgb^LN<span class="p">||</span>13.6<span class="p">|</span>g/dL<span class="p">|</span>12.0-15.5<span class="p">|</span>N<span class="p">|||</span>F</span></pre>
           </div>
           <div class="pane">
             <div class="pane-label"><span>FHIR R4 · Observation</span><span>validated</span></div>
-<pre class="code"><span class="ln"><span class="p">{</span></span><span class="ln">  <span class="k">"resourceType"</span><span class="p">:</span> <span class="s">"Observation"</span><span class="p">,</span></span><span class="ln">  <span class="k">"status"</span><span class="p">:</span> <span class="s">"final"</span><span class="p">,</span></span><span class="ln">  <span class="k">"code"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"coding"</span><span class="p">: [{</span> <span class="k">"code"</span><span class="p">:</span> <span class="s">"6690-2"</span> <span class="p">}] },</span></span><span class="ln hl">  <span class="k">"valueQuantity"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"value"</span><span class="p">:</span> <span class="a">11.8</span><span class="p">,</span> <span class="k">"unit"</span><span class="p">:</span> <span class="s">"10*9/L"</span> <span class="p">},</span></span><span class="ln">  <span class="k">"interpretation"</span><span class="p">:</span> <span class="p">[{</span> <span class="k">"code"</span><span class="p">:</span> <span class="s">"H"</span> <span class="p">}]</span></span><span class="ln"><span class="p">}</span></span></pre>
+<pre class="code" tabindex="0" aria-label="FHIR Observation resource"><span class="ln"><span class="p">{</span></span><span class="ln">  <span class="k">"resourceType"</span><span class="p">:</span> <span class="s">"Observation"</span><span class="p">,</span></span><span class="ln">  <span class="k">"status"</span><span class="p">:</span> <span class="s">"final"</span><span class="p">,</span></span><span class="ln">  <span class="k">"code"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"coding"</span><span class="p">: [{</span> <span class="k">"code"</span><span class="p">:</span> <span class="s">"6690-2"</span> <span class="p">}] },</span></span><span class="ln hl">  <span class="k">"valueQuantity"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"value"</span><span class="p">:</span> <span class="a">11.8</span><span class="p">,</span> <span class="k">"unit"</span><span class="p">:</span> <span class="s">"10*9/L"</span> <span class="p">},</span></span><span class="ln">  <span class="k">"interpretation"</span><span class="p">:</span> <span class="p">[{</span> <span class="k">"code"</span><span class="p">:</span> <span class="s">"H"</span> <span class="p">}]</span></span><span class="ln"><span class="p">}</span></span></pre>
           </div>
         </div>
       </div>
-      <div class="viewer-note"><svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Synthetic test message, no patient data</div>
+      <div class="viewer-note"><svg aria-hidden="true" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Synthetic test message, no patient data</div>
     </div>
   </section>
 
-  <section id="work" class="block work-first">
+  <section id="work" class="block">
     <div class="wrap">
       <div class="sec-head">
         <div><div class="sec-label">Selected work</div><h2>Systems with real operational responsibility</h2></div>
@@ -87,7 +89,7 @@
           <h3>Laboratory Information Management System</h3>
           <p>Part of the Hospital Information Management System for Teaching Hospital Peradeniya, built with the Loons Lab team. Registration, specimen handling, barcodes, analyzer integration and result reporting.</p>
           <div class="stack"><span>Laravel</span><span>PostgreSQL</span><span>HL7</span><span>Analyzers</span></div>
-          <a class="link" href="case-studies/lims.html">Read the case study<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="link" href="case-studies/lims.html">Read the case study<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
         <div class="shot"><img src="assets/lis-system.png" alt="LIMS sign-in screen for Teaching Hospital Peradeniya" loading="lazy"></div>
       </article>
@@ -98,16 +100,16 @@
           <h3>Cadre Management System</h3>
           <p>Approved-cadre and workforce platform for position management, vacancy tracking, controlled workflows, audit and reporting.</p>
           <div class="stack"><span>Laravel</span><span>RBAC</span><span>Audit</span><span>Reporting</span></div>
-          <a class="link" href="https://github.com/Lalendra96/cadre-system" target="_blank" rel="noopener noreferrer">View repository<svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="link" href="https://github.com/Lalendra96/cadre-system" target="_blank" rel="noopener noreferrer">View repository<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
         </div>
         <div class="shot"><img src="assets/cadre-system.png" alt="Cadre Management System dashboard" loading="lazy"></div>
       </article>
 
       <div class="cards">
-        <article class="card"><div class="tag"><b>03</b><span>Infrastructure</span></div><h4>Inventory and server monitoring</h4><p>Asset tracking and health monitoring for hospital HIMS and LIS servers.</p><a class="link" href="https://github.com/Lalendra96/inventory-and-server-montioring-system" target="_blank" rel="noopener noreferrer">Repository<svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
-        <article class="card"><div class="tag"><b>04</b><span>Transfusion medicine</span></div><h4>Blood bank module</h4><p>Compatibility, component handling, issue processes, traceability and audit.</p><a class="link" href="case-studies/blood-bank.html">Case study<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
-        <article class="card"><div class="tag"><b>05</b><span>Procurement</span></div><h4>Lansu tender document builder</h4><p>Multilingual, role-based tender authoring for Sri Lankan government bodies.</p><a class="link" href="case-studies/lansu.html">Case study<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
-        <article class="card"><div class="tag"><b>06</b><span>Hospital operations</span></div><h4>Hospital diet management</h4><p>Ward diet requisitions, approvals, coordination and reporting.</p><a class="link" href="case-studies/hospital-diet.html">Case study<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+        <article class="card"><div class="tag"><b>03</b><span>Infrastructure</span></div><h4>Inventory and server monitoring</h4><p>Asset tracking and health monitoring for hospital HIMS and LIS servers.</p><a class="link" href="https://github.com/Lalendra96/inventory-and-server-montioring-system" target="_blank" rel="noopener noreferrer">Repository<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+        <article class="card"><div class="tag"><b>04</b><span>Transfusion medicine</span></div><h4>Blood bank module</h4><p>Compatibility, component handling, issue processes, traceability and audit.</p><a class="link" href="case-studies/blood-bank.html">Case study<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+        <article class="card"><div class="tag"><b>05</b><span>Procurement</span></div><h4>Lansu tender document builder</h4><p>Multilingual, role-based tender authoring for Sri Lankan government bodies.</p><a class="link" href="case-studies/lansu.html">Case study<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
+        <article class="card"><div class="tag"><b>06</b><span>Hospital operations</span></div><h4>Hospital diet management</h4><p>Ward diet requisitions, approvals, coordination and reporting.</p><a class="link" href="case-studies/hospital-diet.html">Case study<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>
       </div>
     </div>
   </section>

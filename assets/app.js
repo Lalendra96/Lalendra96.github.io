@@ -1,34 +1,54 @@
 /* Portfolio behaviour: theme toggle, footer year, repository archive and filter.
+   Theme model: no stored value means "follow the system". A stored "light" or "dark"
+   pins that theme and is written to <meta name="color-scheme">, which the CSS reads.
    The saved theme is applied early by a small inline script in each page's <head>. */
 (function () {
   'use strict';
 
-  var root = document.documentElement;
   var KEY = 'portfolio-theme';
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  var systemLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
   function readTheme() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    try {
+      var v = localStorage.getItem(KEY);
+      return v === 'light' || v === 'dark' ? v : null;
+    } catch (e) { return null; }
   }
   function writeTheme(v) {
-    try { localStorage.setItem(KEY, v); } catch (e) { /* storage blocked: theme still switches for this view */ }
+    try {
+      if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY);
+    } catch (e) { /* storage blocked: theme still switches for this view */ }
   }
-
-  var saved = readTheme();
-  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-
+  function applyTheme(v) {
+    if (meta) meta.content = v || 'light dark';
+  }
   function systemTheme() {
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return systemLight && systemLight.matches ? 'light' : 'dark';
   }
+  function renderedTheme() {
+    var v = meta ? meta.content : '';
+    return v === 'light' || v === 'dark' ? v : systemTheme();
+  }
+
+  applyTheme(readTheme());
 
   var toggle = document.getElementById('theme');
-  if (toggle) {
+  if (toggle && meta) {
     toggle.addEventListener('click', function () {
-      var current = root.getAttribute('data-theme') || systemTheme();
-      var next = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      writeTheme(next);
+      // Switch to the opposite of what is on screen. Choosing the system theme
+      // clears the override instead of pinning it, so OS day/night changes apply again.
+      var next = renderedTheme() === 'dark' ? 'light' : 'dark';
+      var stored = next === systemTheme() ? null : next;
+      writeTheme(stored);
+      applyTheme(stored);
     });
   }
+
+  // Keep other open tabs of the site in step with a change made here.
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY || e.key === null) applyTheme(readTheme());
+  });
 
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
