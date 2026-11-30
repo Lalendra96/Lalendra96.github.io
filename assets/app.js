@@ -130,4 +130,67 @@
       setCount(n);
     });
   });
+  // Copy the contact address. Without the Clipboard API (or on a non-secure origin) the
+  // button is hidden and the mailto link beside it remains the way to get in touch.
+  var copyBtn = document.getElementById('copy-email');
+  if (copyBtn && !(navigator.clipboard && window.isSecureContext)) copyBtn.hidden = true;
+  var copyStatus = document.querySelector('.copy-status');
+  if (copyBtn) {
+    var label = copyBtn.querySelector('.copy-label');
+    var resetTimer;
+    copyBtn.addEventListener('click', function () {
+      var email = copyBtn.dataset.email;
+      if (!navigator.clipboard || !email) return;
+      navigator.clipboard.writeText(email).then(function () {
+        copyBtn.setAttribute('data-copied', '');
+        if (label) label.textContent = 'Copied';
+        if (copyStatus) copyStatus.textContent = 'Email address copied to clipboard';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          copyBtn.removeAttribute('data-copied');
+          if (label) label.textContent = 'Copy address';
+          if (copyStatus) copyStatus.textContent = '';
+        }, 2000);
+      }, function () {
+        if (copyStatus) copyStatus.textContent = 'Copy failed. Use the email link instead.';
+      });
+    });
+  }
+
+  // Scrollspy for the primary nav. Native :target-current styles the link where supported;
+  // elsewhere an IntersectionObserver adds .target-current. Either way aria-current mirrors it.
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  if (navLinks.length) {
+    var setCurrent = function (active) {
+      navLinks.forEach(function (link) {
+        if (link === active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    if (window.CSS && CSS.supports('scroll-target-group: auto')) {
+      var sync = function () {
+        var current = null;
+        try { current = document.querySelector('.nav a:target-current'); } catch (e) { /* selector unsupported */ }
+        setCurrent(current);
+      };
+      sync();
+      document.addEventListener('scrollend', sync);
+    } else if ('IntersectionObserver' in window) {
+      var byId = {};
+      navLinks.forEach(function (link) { byId[link.getAttribute('href').slice(1)] = link; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var active = byId[entry.target.id] || null;
+          navLinks.forEach(function (link) { link.classList.toggle('target-current', link === active); });
+          setCurrent(active);
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      // The hero is observed too, so scrolling back to the top clears the highlight.
+      ['top'].concat(Object.keys(byId)).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+    }
+  }
 })();
