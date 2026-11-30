@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lansu Tender Document Builder · Lalendra Jerome Dias</title>
 <meta name="description" content="Structured tender document authoring for Sri Lankan government contexts, with multilingual, role-based and auditable workflows.">
-<meta name="theme-color" content="#141415">
+<meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.querySelector('meta[name="color-scheme"]').content=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -24,9 +26,9 @@
     </nav>
     <div class="head-actions">
       <a class="btn btn-secondary btn-sm" href="https://github.com/Lalendra96" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <button id="theme" class="icon-btn" type="button" aria-label="Switch colour theme">
-        <svg class="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <button id="theme" class="icon-btn" type="button">
+        <span class="to-light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="sr-only">Switch to light theme</span></span>
+        <span class="to-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="sr-only">Switch to dark theme</span></span>
       </button>
     </div>
   </div>
@@ -35,8 +37,8 @@
 <main id="top">
   <section class="cs-hero">
     <div class="wrap">
-      <a class="cs-back" href="../index.html#work"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All work</a>
-      <div class="eyebrow" style="margin-top:32px"><b>Case study</b><span>· Government digitalization · Procurement</span></div>
+      <a class="cs-back" href="../index.html#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All work</a>
+      <div class="eyebrow"><b>Case study</b><span>Government digitalization · Procurement</span></div>
       <h1>Lansu Tender Document Builder</h1>
       <p class="lead">Structured tender document authoring for Sri Lankan government contexts, with multilingual, role-based and auditable workflows.</p>
       <dl class="cs-facts"><div><dt>Domain</dt><dd>Public procurement</dd></div><div><dt>Stack</dt><dd>Laravel, PostgreSQL</dd></div><div><dt>Languages</dt><dd>Multilingual</dd></div><div><dt>Access</dt><dd>Role-based, institution accounts</dd></div></dl>
@@ -46,10 +48,10 @@
   <div class="wrap">
     <section class="cs-body"><p class="sec-label">Overview</p><div><p>Lansu takes a procurement team from an identified need to an approved tender document, in a secure workspace for hospital and government procurement teams.</p></div></section>
     <section class="cs-body"><p class="sec-label">Scope</p><div><ul class="cs-list"><li><b>Multilingual authoring.</b> Tender documents prepared in more than one language</li><li><b>Role-based workflows.</b> Each step done and approved by the right role</li><li><b>Auditability.</b> A history of changes and approvals</li><li><b>Secure document management.</b> Accounts issued by the institution administrator</li></ul></div></section>
-    <section class="cs-body"><p class="sec-label">Interface</p><div><figure class="cs-shot"><div class="shot"><img src="../assets/lansu.png" alt="Lansu sign-in screen. Accounts are issued by each institution." loading="lazy"></div><figcaption>Lansu sign-in screen. Accounts are issued by each institution.</figcaption></figure><div class="cs-pending" style="margin-top:24px"><svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Further screens and a sanitized architecture diagram are being prepared. Production details, patient data and internal infrastructure are never published.</span></div></div></section>
+    <section class="cs-body"><p class="sec-label">Interface</p><div><figure class="cs-shot"><div class="shot"><img src="../assets/lansu.png" alt="Lansu sign-in screen. Accounts are issued by each institution." loading="lazy"></div><figcaption>Lansu sign-in screen. Accounts are issued by each institution.</figcaption></figure><div class="cs-pending"><svg aria-hidden="true" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Further screens and a sanitized architecture diagram are being prepared. Production details, patient data and internal infrastructure are never published.</span></div></div></section>
     <div class="cs-next">
-      <a class="link" href="../index.html#work" style="margin-top:0"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to portfolio</a>
-      <a class="link" href="hospital-diet.html" style="margin-top:0">Next: Hospital Diet Management<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="link" href="../index.html#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to portfolio</a>
+      <a class="link" href="hospital-diet.html">Next: Hospital Diet Management<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
   </div>
 </main>

@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratory Information Management System · Lalendra Jerome Dias</title>
 <meta name="description" content="Part of the Hospital Information Management System for Teaching Hospital Peradeniya, built as a member of the Loons Lab (Pvt) Ltd development team.">
-<meta name="theme-color" content="#141415">
+<meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.querySelector('meta[name="color-scheme"]').content=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -24,9 +26,9 @@
     </nav>
     <div class="head-actions">
       <a class="btn btn-secondary btn-sm" href="https://github.com/Lalendra96" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <button id="theme" class="icon-btn" type="button" aria-label="Switch colour theme">
-        <svg class="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <button id="theme" class="icon-btn" type="button">
+        <span class="to-light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="sr-only">Switch to light theme</span></span>
+        <span class="to-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="sr-only">Switch to dark theme</span></span>
       </button>
     </div>
   </div>
@@ -35,8 +37,8 @@
 <main id="top">
   <section class="cs-hero">
     <div class="wrap">
-      <a class="cs-back" href="../index.html#work"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All work</a>
-      <div class="eyebrow" style="margin-top:32px"><b>Case study</b><span>· Health informatics · Team project</span></div>
+      <a class="cs-back" href="../index.html#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All work</a>
+      <div class="eyebrow"><b>Case study</b><span>Health informatics · Team project</span></div>
       <h1>Laboratory Information Management System</h1>
       <p class="lead">Part of the Hospital Information Management System for Teaching Hospital Peradeniya, built as a member of the Loons Lab (Pvt) Ltd development team.</p>
       <dl class="cs-facts"><div><dt>Client</dt><dd>Teaching Hospital Peradeniya</dd></div><div><dt>Team</dt><dd>Loons Lab (Pvt) Ltd</dd></div><div><dt>Stack</dt><dd>Laravel, PostgreSQL, HL7</dd></div><div><dt>Scope</dt><dd>Laboratory workflows within HIMS</dd></div></dl>
@@ -46,10 +48,10 @@
   <div class="wrap">
     <section class="cs-body"><p class="sec-label">Overview</p><div><p>My work contributed to laboratory workflows and the engineering needed to connect laboratory operations with the wider hospital information environment.</p></div></section>
     <section class="cs-body"><p class="sec-label">Scope</p><div><ul class="cs-list"><li><b>Registration.</b> Test requests linked to the patient record in HIMS</li><li><b>Specimen handling.</b> Collection, labelling and tracking through the laboratory</li><li><b>Barcode identification.</b> Specimen labels that analyzers and staff can scan</li><li><b>Analyzer integration.</b> Results received from laboratory analyzers over HL7</li><li><b>Result reporting.</b> Validation and release of results back to the wards</li></ul></div></section>
-    <section class="cs-body"><p class="sec-label">Interface</p><div><figure class="cs-shot"><div class="shot"><img src="../assets/lis-system.png" alt="LIMS sign-in screen, Teaching Hospital Peradeniya. Account details removed." loading="lazy"></div><figcaption>LIMS sign-in screen, Teaching Hospital Peradeniya. Account details removed.</figcaption></figure><div class="cs-pending" style="margin-top:24px"><svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Further screens and a sanitized architecture diagram are being prepared. Production details, patient data and internal infrastructure are never published.</span></div></div></section>
+    <section class="cs-body"><p class="sec-label">Interface</p><div><figure class="cs-shot"><div class="shot"><img src="../assets/lis-system.png" alt="LIMS sign-in screen, Teaching Hospital Peradeniya. Account details removed." loading="lazy"></div><figcaption>LIMS sign-in screen, Teaching Hospital Peradeniya. Account details removed.</figcaption></figure><div class="cs-pending"><svg aria-hidden="true" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Further screens and a sanitized architecture diagram are being prepared. Production details, patient data and internal infrastructure are never published.</span></div></div></section>
     <div class="cs-next">
-      <a class="link" href="../index.html#work" style="margin-top:0"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to portfolio</a>
-      <a class="link" href="blood-bank.html" style="margin-top:0">Next: Blood Bank Module<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="link" href="../index.html#work"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to portfolio</a>
+      <a class="link" href="blood-bank.html">Next: Blood Bank Module<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
   </div>
 </main>
