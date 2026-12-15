@@ -76,6 +76,7 @@
     ['material-dashboard-laravel', 'Laravel UI', 'public'],
     ['msd-donations', 'Donation management', 'public'],
     ['polaris-app', 'Application', 'public'],
+    ['radiology-module', 'Radiology', 'private'],
     ['rdmp', 'Research data management', 'private'],
     ['THPOPD', 'Outpatient department', 'private'],
     ['tuition-mgmt-system', 'Education management', 'private']
